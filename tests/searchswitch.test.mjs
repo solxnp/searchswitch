@@ -212,3 +212,43 @@ test('Regression: Serper mixed-pack DP, Bright Data Scale crossover, annual bill
   const workerCode = generateDropInAdapter({ providerId: 'searchapi', runtime: 'worker', num: 10 });
   assert.ok(workerCode.includes('Number.isFinite(rawNum)'));
 });
+
+test('Regression Audit #17 P1-1/P1-3/P1-4/P1-5 + Python null safety', async () => {
+  // P1-1: Worker proxy with siteDomain MUST reject empty or whitespace q with HTTP 400 BEFORE prepending site:
+  const workerWithSite = generateDropInAdapter({
+    providerId: 'searchapi',
+    runtime: 'worker',
+    siteDomain: 'docs.shopify.dev',
+    num: 10,
+  });
+  const qGuardIdx = workerWithSite.indexOf('if (!q.trim())');
+  const siteConcatIdx = workerWithSite.indexOf('site:${siteSearch}');
+  assert.ok(qGuardIdx > 0, 'Worker template must validate if (!q.trim())');
+  assert.ok(siteConcatIdx > qGuardIdx, 'q.trim() validation must execute before site: concatenation');
+
+  // Execute the generated Worker fetch handler directly to prove empty ?q returns 400 without upstream fetch
+  const executableBody = workerWithSite.replace('export default ', 'return ');
+  const workerMod = new Function(executableBody)();
+  const missingQRes = await workerMod.fetch(new Request('https://proxy.workers.dev/customsearch/v1'), {});
+  assert.equal(missingQRes.status, 400);
+  const blankQRes = await workerMod.fetch(new Request('https://proxy.workers.dev/customsearch/v1?q=%20%20'), {});
+  assert.equal(blankQRes.status, 400);
+
+  // P2 Python null-safety: Firecrawl markdown and Tavily content guard against JSON null
+  const pyFirecrawl = generateDropInAdapter({ providerId: 'firecrawl', runtime: 'python' });
+  assert.ok(pyFirecrawl.includes('(r.get("markdown") or "")[:240]'));
+  const pyTavily = generateDropInAdapter({ providerId: 'tavily', runtime: 'python' });
+  assert.ok(pyTavily.includes('(r.get("content") or "")[:280]'));
+
+  // P1-3: disclosure.html discloses cookie-free Cloudflare Web Analytics without contradicting Zero-Tracking claim
+  const disclosureHtml = fs.readFileSync(path.join(ROOT, 'disclosure.html'), 'utf8');
+  assert.ok(disclosureHtml.includes('Cloudflare Web Analytics'));
+  assert.ok(!disclosureHtml.includes('Zero-Tracking Architecture'));
+
+  // P1-4 & P1-5: app.js checks res.ok, renders valid <tr><td colspan="6"> error row, wires offline migrator first, and clears copy timers
+  const appJs = fs.readFileSync(path.join(ROOT, 'assets/js/app.js'), 'utf8');
+  assert.ok(appJs.includes('!pricingRes.ok || !affiliatesRes.ok'));
+  assert.ok(appJs.includes('<tr><td colspan="6">'));
+  assert.ok(appJs.includes('clearTimeout('));
+  assert.ok(appJs.indexOf('renderCodeMigrator();') < appJs.indexOf('fetch(`${dataBase}/data/pricing.json`)'));
+});

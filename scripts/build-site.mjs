@@ -443,7 +443,7 @@ fs.writeFileSync(
     base: '.',
     bodyHtml: `
       <section class="hero">
-        <span class="eyebrow">FTC Transparency &middot; Zero-Tracking Architecture</span>
+        <span class="eyebrow">FTC Transparency &middot; Cookie-Free Privacy</span>
         <h1>Affiliate Disclosure &amp; Privacy Policy</h1>
         <p class="hero-sub">${esc(affiliates.disclosureText)}</p>
       </section>
@@ -453,8 +453,9 @@ fs.writeFileSync(
         <p>Providers without public affiliate programs (such as Serper, Brave Search API, Tavily, and SerpApi) are included on equal footing and ranked strictly by calculated monthly cost.</p>
       </section>
       <section class="card">
-        <h2>100% Client-Side Privacy</h2>
-        <p>All pricing calculations, drop-in adapter code generation, and CSV exports run entirely inside your browser. SearchSwitch sets zero tracking cookies and never transmits your sample search queries, domains, or API keys to any server.</p>
+        <h2>Client-Side Privacy &amp; Cookie-Free Analytics</h2>
+        <p>All pricing calculations, drop-in adapter code generation, and CSV exports run entirely inside your browser. SearchSwitch sets zero cookies and never transmits your sample search queries, domains, or API keys to any server.</p>
+        <p>Aggregate, cookie-free pageviews and Web Vitals are measured via <strong>Cloudflare Web Analytics</strong> (no cookies, no PII, and no cross-site tracking).</p>
       </section>
     `,
   })

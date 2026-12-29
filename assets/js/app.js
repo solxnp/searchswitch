@@ -1,5 +1,5 @@
 import { compareAllProviders, clampNumber } from './pricing-engine.js';
-import { generateDropInAdapter } from './code-migrator.js';
+import { generateDropInAdapter, getSupportedProviderIds } from './code-migrator.js';
 import { buildComparisonCsv, parseQueryParams, serializeQueryParams } from './csv-export.js';
 import { renderCostBarChartSvg } from './charts.js';
 
@@ -16,34 +16,158 @@ function fmtUsd(n) {
   return `$${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
+function flashButtonLabel(btn, staticLabel, tempLabel, timerState, key) {
+  if (!btn) return;
+  if (timerState[key]) clearTimeout(timerState[key]);
+  btn.textContent = tempLabel;
+  timerState[key] = setTimeout(() => {
+    btn.textContent = staticLabel;
+    timerState[key] = null;
+  }, 1600);
+}
+
+function renderPricingLoadError(message) {
+  const kpiBest = document.getElementById('kpiBestProvider');
+  const kpiBestSub = document.getElementById('kpiBestSub');
+  const kpiSavings = document.getElementById('kpiMonthlySavings');
+  const tbody = document.getElementById('comparisonTableBody');
+  if (kpiBest) kpiBest.textContent = 'Unavailable';
+  if (kpiBestSub) kpiBestSub.textContent = 'Pricing dataset failed to load';
+  if (kpiSavings) kpiSavings.textContent = '—';
+  if (tbody) {
+    tbody.innerHTML = `<tr><td colspan="6">Unable to load pricing data (${escapeHtml(message)}). The offline Drop-In Code Migrator below remains fully functional.</td></tr>`;
+  }
+}
+
 async function init() {
   const root = document.getElementById('searchswitch-app');
   if (!root) return;
 
   const dataBase = root.dataset.base || '.';
-  const defaultProvider = root.dataset.provider || 'searchapi';
+  const supportedProviders = new Set(getSupportedProviderIds());
+  const defaultProvider = supportedProviders.has(root.dataset.provider) ? root.dataset.provider : 'searchapi';
   const comparePair = (root.dataset.compare || '').split(',').filter(Boolean);
-
-  const [pricingRes, affiliatesRes] = await Promise.all([
-    fetch(`${dataBase}/data/pricing.json`),
-    fetch(`${dataBase}/data/affiliates.json`),
-  ]);
-  const pricingData = await pricingRes.json();
-  const affiliatesData = await affiliatesRes.json();
+  const timers = {};
 
   const urlState = parseQueryParams(window.location.search);
+  const resolvedProvider = supportedProviders.has(urlState.targetProvider)
+    ? urlState.targetProvider
+    : defaultProvider;
+
   const state = {
     monthlyQueries: clampNumber(urlState.monthlyQueries, 0, 2000000, 25000),
     workload: urlState.workload || 'serp',
     billingCycle: urlState.billingCycle || 'monthly',
     googleOnly: Boolean(urlState.googleOnly),
-    targetProvider: urlState.targetProvider || defaultProvider,
+    targetProvider: resolvedProvider,
     runtime: 'node',
     sampleQuery: 'shopify headless checkout',
     siteDomain: '',
     country: 'us',
     numResults: 10,
   };
+
+  // Wire 100% offline Drop-In Code Migrator FIRST so network errors never break it
+  const providerSelect = document.getElementById('migratorProviderSelect');
+  const queryInput = document.getElementById('migratorQueryInput');
+  const siteInput = document.getElementById('migratorSiteInput');
+  const countryInput = document.getElementById('migratorCountryInput');
+  const numInput = document.getElementById('migratorNumInput');
+  const copyCodeBtn = document.getElementById('copyCodeBtn');
+  const copyShareBtn = document.getElementById('copyShareBtn');
+  const runtimeButtons = Array.from(document.querySelectorAll('[data-runtime]'));
+
+  if (providerSelect) providerSelect.value = state.targetProvider;
+
+  function renderCodeMigrator() {
+    const codeEl = document.getElementById('migratorCodeOutput');
+    if (!codeEl) return;
+    const code = generateDropInAdapter({
+      providerId: state.targetProvider,
+      runtime: state.runtime,
+      query: state.sampleQuery,
+      siteDomain: state.siteDomain,
+      country: state.country,
+      num: state.numResults,
+    });
+    codeEl.textContent = code;
+  }
+
+  providerSelect?.addEventListener('change', () => {
+    state.targetProvider = providerSelect.value;
+    renderCodeMigrator();
+  });
+  queryInput?.addEventListener('input', () => {
+    state.sampleQuery = queryInput.value;
+    renderCodeMigrator();
+  });
+  siteInput?.addEventListener('input', () => {
+    state.siteDomain = siteInput.value;
+    renderCodeMigrator();
+  });
+  countryInput?.addEventListener('input', () => {
+    state.country = countryInput.value;
+    renderCodeMigrator();
+  });
+  numInput?.addEventListener('input', () => {
+    state.numResults = Number(numInput.value) || 10;
+    renderCodeMigrator();
+  });
+
+  runtimeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.runtime = btn.dataset.runtime || 'node';
+      runtimeButtons.forEach((b) => b.classList.toggle('active', b === btn));
+      renderCodeMigrator();
+    });
+  });
+
+  const copyCodeStaticLabel = copyCodeBtn?.textContent || 'Copy Drop-In Adapter Code';
+  copyCodeBtn?.addEventListener('click', async () => {
+    const codeEl = document.getElementById('migratorCodeOutput');
+    if (!codeEl) return;
+    try {
+      await navigator.clipboard.writeText(codeEl.textContent || '');
+      flashButtonLabel(copyCodeBtn, copyCodeStaticLabel, 'Copied!', timers, 'copyCode');
+    } catch {
+      flashButtonLabel(copyCodeBtn, copyCodeStaticLabel, 'Select & Copy Manually', timers, 'copyCode');
+    }
+  });
+
+  const copyShareStaticLabel = copyShareBtn?.textContent || 'Copy Shareable Scenario Link';
+  copyShareBtn?.addEventListener('click', async () => {
+    const qs = serializeQueryParams(state);
+    const shareUrl = `${window.location.origin}${window.location.pathname}?${qs}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      flashButtonLabel(copyShareBtn, copyShareStaticLabel, 'Link Copied!', timers, 'copyShare');
+    } catch {
+      window.history.replaceState(null, '', `?${qs}`);
+      flashButtonLabel(copyShareBtn, copyShareStaticLabel, 'URL Updated', timers, 'copyShare');
+    }
+  });
+
+  renderCodeMigrator();
+
+  // Load pricing & affiliates JSON with strict HTTP ok check
+  let pricingData;
+  let affiliatesData;
+  try {
+    const [pricingRes, affiliatesRes] = await Promise.all([
+      fetch(`${dataBase}/data/pricing.json`),
+      fetch(`${dataBase}/data/affiliates.json`),
+    ]);
+    if (!pricingRes.ok || !affiliatesRes.ok) {
+      throw new Error(`HTTP ${pricingRes.status}/${affiliatesRes.status}`);
+    }
+    [pricingData, affiliatesData] = await Promise.all([
+      pricingRes.json(),
+      affiliatesRes.json(),
+    ]);
+  } catch (err) {
+    renderPricingLoadError(err?.message || 'network error');
+    return;
+  }
 
   // Calculator inputs
   const qInput = document.getElementById('monthlyQueriesInput');
@@ -52,23 +176,12 @@ async function init() {
   const billingSelect = document.getElementById('billingSelect');
   const googleOnlyCheck = document.getElementById('googleOnlyCheck');
   const exportCsvBtn = document.getElementById('exportCsvBtn');
-  const copyShareBtn = document.getElementById('copyShareBtn');
-
-  // Code migrator inputs
-  const providerSelect = document.getElementById('migratorProviderSelect');
-  const queryInput = document.getElementById('migratorQueryInput');
-  const siteInput = document.getElementById('migratorSiteInput');
-  const countryInput = document.getElementById('migratorCountryInput');
-  const numInput = document.getElementById('migratorNumInput');
-  const copyCodeBtn = document.getElementById('copyCodeBtn');
-  const runtimeButtons = Array.from(document.querySelectorAll('[data-runtime]'));
 
   if (qInput) qInput.value = String(state.monthlyQueries);
   if (qRange) qRange.value = String(Math.min(500000, state.monthlyQueries));
   if (workloadSelect) workloadSelect.value = state.workload;
   if (billingSelect) billingSelect.value = state.billingCycle;
   if (googleOnlyCheck) googleOnlyCheck.checked = state.googleOnly;
-  if (providerSelect) providerSelect.value = state.targetProvider;
 
   let lastComparison = null;
 
@@ -154,20 +267,6 @@ async function init() {
     }
   }
 
-  function renderCodeMigrator() {
-    const codeEl = document.getElementById('migratorCodeOutput');
-    if (!codeEl) return;
-    const code = generateDropInAdapter({
-      providerId: state.targetProvider,
-      runtime: state.runtime,
-      query: state.sampleQuery,
-      siteDomain: state.siteDomain,
-      country: state.country,
-      num: state.numResults,
-    });
-    codeEl.textContent = code;
-  }
-
   qInput?.addEventListener('input', () => {
     state.monthlyQueries = clampNumber(qInput.value, 0, 2000000, 25000);
     if (qRange) qRange.value = String(Math.min(500000, state.monthlyQueries));
@@ -191,48 +290,6 @@ async function init() {
     renderCalculator();
   });
 
-  providerSelect?.addEventListener('change', () => {
-    state.targetProvider = providerSelect.value;
-    renderCodeMigrator();
-  });
-  queryInput?.addEventListener('input', () => {
-    state.sampleQuery = queryInput.value;
-    renderCodeMigrator();
-  });
-  siteInput?.addEventListener('input', () => {
-    state.siteDomain = siteInput.value;
-    renderCodeMigrator();
-  });
-  countryInput?.addEventListener('input', () => {
-    state.country = countryInput.value;
-    renderCodeMigrator();
-  });
-  numInput?.addEventListener('input', () => {
-    state.numResults = Number(numInput.value) || 10;
-    renderCodeMigrator();
-  });
-
-  runtimeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.runtime = btn.dataset.runtime || 'node';
-      runtimeButtons.forEach((b) => b.classList.toggle('active', b === btn));
-      renderCodeMigrator();
-    });
-  });
-
-  copyCodeBtn?.addEventListener('click', async () => {
-    const codeEl = document.getElementById('migratorCodeOutput');
-    if (!codeEl) return;
-    try {
-      await navigator.clipboard.writeText(codeEl.textContent || '');
-      const orig = copyCodeBtn.textContent;
-      copyCodeBtn.textContent = 'Copied!';
-      setTimeout(() => { copyCodeBtn.textContent = orig; }, 1600);
-    } catch {
-      copyCodeBtn.textContent = 'Select & Copy Manually';
-    }
-  });
-
   exportCsvBtn?.addEventListener('click', () => {
     if (!lastComparison) return;
     const csv = buildComparisonCsv(lastComparison);
@@ -247,24 +304,9 @@ async function init() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
-  copyShareBtn?.addEventListener('click', async () => {
-    const qs = serializeQueryParams(state);
-    const shareUrl = `${window.location.origin}${window.location.pathname}?${qs}`;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      const orig = copyShareBtn.textContent;
-      copyShareBtn.textContent = 'Link Copied!';
-      setTimeout(() => { copyShareBtn.textContent = orig; }, 1600);
-    } catch {
-      window.history.replaceState(null, '', `?${qs}`);
-    }
-  });
-
   renderCalculator();
-  renderCodeMigrator();
 }
 
 init().catch((err) => {
-  const tbody = document.getElementById('comparisonTableBody');
-  if (tbody) tbody.textContent = `Unable to load pricing data: ${err.message}`;
+  renderPricingLoadError(err?.message || 'unexpected error');
 });

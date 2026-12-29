@@ -162,8 +162,8 @@ const PROVIDER_CONFIGS = {
     itemMapPy: `{
             "title": r.get("title", ""),
             "link": r.get("url", ""),
-            "snippet": r.get("description") or (r.get("markdown", "")[:240]),
-            "displayLink": urlparse(r.get("url", "")).netloc,
+            "snippet": r.get("description") or ((r.get("markdown") or "")[:240]),
+            "displayLink": urlparse(r.get("url") or "").netloc,
         }`,
   },
   serper: {
@@ -259,8 +259,8 @@ const PROVIDER_CONFIGS = {
     itemMapPy: `{
             "title": r.get("title", ""),
             "link": r.get("url", ""),
-            "snippet": r.get("content", "")[:280],
-            "displayLink": urlparse(r.get("url", "")).netloc,
+            "snippet": (r.get("content") or "")[:280],
+            "displayLink": urlparse(r.get("url") or "").netloc,
         }`,
   },
   serpapi: {
@@ -358,13 +358,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const q = url.searchParams.get('q') || '';
-    const siteSearch = url.searchParams.get('siteSearch')${siteDefaultExpr} || '';
-    const query = siteSearch ? \`site:\${siteSearch} \${q}\`.trim() : q;
-    const rawNum = Number(url.searchParams.get('num'));
-    const num = Number.isFinite(rawNum) && rawNum > 0 ? Math.min(20, Math.max(1, Math.round(rawNum))) : ${count};
-    if (!query) {
+    if (!q.trim()) {
       return Response.json({ error: { code: 400, message: 'Missing query parameter q' } }, { status: 400 });
     }
+    const siteSearch = url.searchParams.get('siteSearch')${siteDefaultExpr} || '';
+    const query = siteSearch ? \`site:\${siteSearch} \${q.trim()}\` : q.trim();
+    const rawNum = Number(url.searchParams.get('num'));
+    const num = Number.isFinite(rawNum) && rawNum > 0 ? Math.min(20, Math.max(1, Math.round(rawNum))) : ${count};
 ${workerFetch}
     const items = rows.slice(0, num).map((r) => (${cfg.itemMapJs}));
     return Response.json({
