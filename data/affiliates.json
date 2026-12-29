@@ -22,10 +22,10 @@
       "isPlaceholder": true
     },
     "firecrawl": {
-      "ctaLabel": "Try Firecrawl (1,000 Free Credits)",
-      "url": "https://www.firecrawl.dev/pricing?ref=searchswitch",
-      "network": "Firecrawl Partner (25% 1st yr / 15% lifetime)",
-      "isPlaceholder": true
+      "ctaLabel": "Try Firecrawl (10% Off + 1K Free)",
+      "url": "https://firecrawl.link/jun-wu",
+      "network": "Firecrawl Dub Partners (25% 1st yr / 15% lifetime)",
+      "isPlaceholder": false
     },
     "serper": {
       "ctaLabel": "Explore Serper.dev (2,500 Free)",
