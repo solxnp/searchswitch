@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2026.12.1",
-  "telemetryEndpoint": "",
-  "enabled": false,
-  "notes": "Leave telemetryEndpoint empty to disable all network telemetry (0 requests, 0 errors)."
+  "telemetryEndpoint": "https://ops-sentinel-telemetry.wj-solxnp.workers.dev/collect",
+  "enabled": true,
+  "notes": "Zero-Cookie, zero-PII anonymous funnel telemetry sent to self-hosted Cloudflare Worker + D1."
 }
