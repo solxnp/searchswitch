@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "2026.12.1",
+  "currency": "USD",
+  "lastVerified": "2026-12-29",
+  "siteName": "SearchSwitch",
+  "siteUrl": "https://searchcalc.solxkit.com",
+  "shutdownDate": "2027-01-01",
+  "methodologyNote": "All provider tiers, credit multipliers, and free allowances reflect publicly published US list pricing verified on 2026-12-29. Legacy Google Custom Search JSON API baseline is modeled at 100 free queries/day (~3,000/mo) and $5.00 per 1,000 paid queries (hard cap 10,000/day = 300,000/mo).",
+  "legacyGoogleCse": {
+    "name": "Google Custom Search JSON API (Discontinued Jan 1, 2027)",
+    "freeQueriesPerMonth": 3000,
+    "pricePer1kUsd": 5.0,
+    "maxQueriesPerMonth": 300000
+  },
+  "providers": {
+    "serper": {
+      "id": "serper",
+      "name": "Serper.dev",
+      "shortName": "Serper",
+      "category": "Ultra-Low-Cost Google SERP",
+      "billingModel": "prepaid_packs",
+      "color": "#0284c7",
+      "badge": "Lowest Cost ($0.50–$1.00/1K)",
+      "pricingUrl": "https://serper.dev/",
+      "docsUrl": "https://serper.dev/playground",
+      "supportsGoogleSerp": true,
+      "supportsMarkdownRag": false,
+      "freeMonthlyAllowance": 0,
+      "freeOneTimeCredits": 2500,
+      "packs": [
+        { "label": "Starter Pack (50K / 6 mo)", "priceUsd": 50, "queries": 50000, "effectivePer1k": 1.0 },
+        { "label": "Standard Pack (500K / 6 mo)", "priceUsd": 375, "queries": 500000, "effectivePer1k": 0.75 },
+        { "label": "Scale Pack (2.5M / 6 mo)", "priceUsd": 1250, "queries": 2500000, "effectivePer1k": 0.5 }
+      ],
+      "ragMultiplier": 1,
+      "latencyMs": 1200,
+      "hiddenTraps": [
+        "Prepaid credit packs expire after 6 months — low-volume teams buying the $50 Starter Pack (50K queries) still spend $50 upfront even if they only run 2K queries/month.",
+        "Returns Google SERP JSON snippets only; does not extract full clean page Markdown for RAG pipelines."
+      ],
+      "bestFor": "High-volume Google SERP scrapers and budget-sensitive developers replacing CSE on a tight cost per 1,000 queries."
+    },
+    "bright-data": {
+      "id": "bright-data",
+      "name": "Bright Data SERP API",
+      "shortName": "Bright Data",
+      "category": "Pay-As-You-Go Enterprise SERP",
+      "billingModel": "payg_with_scale_tier",
+      "color": "#2563eb",
+      "badge": "True PAYG ($1.50/1K + 5K Free)",
+      "pricingUrl": "https://brightdata.com/pricing/serp-api",
+      "docsUrl": "https://docs.brightdata.com/scraping-automation/serp-api/introduction",
+      "supportsGoogleSerp": true,
+      "supportsMarkdownRag": true,
+      "freeMonthlyAllowance": 5000,
+      "freeOneTimeCredits": 0,
+      "paygPer1kUsd": 1.5,
+      "scaleTier": {
+        "label": "Scale ($499/mo · 380K req)",
+        "monthlyPriceUsd": 499,
+        "includedQueries": 380000,
+        "overagePer1kUsd": 1.3
+      },
+      "ragMultiplier": 1,
+      "latencyMs": 2200,
+      "hiddenTraps": [
+        "5,000 free monthly credits are shared across account products; KYC verification may be required for certain enterprise zones.",
+        "Scale tier ($499/mo) only saves money once monthly volume exceeds ~330,000 searches."
+      ],
+      "bestFor": "Production teams wanting zero monthly commitment ($1.50/1K PAYG), built-in geo-targeting, and automatic CAPTCHA/proxy handling."
+    },
+    "searchapi": {
+      "id": "searchapi",
+      "name": "SearchApi",
+      "shortName": "SearchApi",
+      "category": "Structured Multi-Engine SERP",
+      "billingModel": "monthly_tiers",
+      "color": "#059669",
+      "badge": "Drop-In CSE Parameters",
+      "pricingUrl": "https://www.searchapi.io/pricing",
+      "docsUrl": "https://www.searchapi.io/docs/google",
+      "supportsGoogleSerp": true,
+      "supportsMarkdownRag": false,
+      "freeMonthlyAllowance": 0,
+      "freeOneTimeCredits": 100,
+      "tiers": [
+        { "label": "Developer (10K/mo)", "monthlyPriceUsd": 40, "annualMonthlyUsd": 36, "includedQueries": 10000, "overagePer1kUsd": 4.0 },
+        { "label": "Production (35K/mo)", "monthlyPriceUsd": 100, "annualMonthlyUsd": 90, "includedQueries": 35000, "overagePer1kUsd": 2.86 },
+        { "label": "BigData (100K/mo)", "monthlyPriceUsd": 250, "annualMonthlyUsd": 225, "includedQueries": 100000, "overagePer1kUsd": 2.5 },
+        { "label": "Scale (250K/mo)", "monthlyPriceUsd": 500, "annualMonthlyUsd": 450, "includedQueries": 250000, "overagePer1kUsd": 2.0 }
+      ],
+      "ragMultiplier": 1,
+      "latencyMs": 1400,
+      "hiddenTraps": [
+        "100 free trial searches are one-time only (non-recurring), and paid subscriptions start at $40/mo.",
+        "Unused monthly search allowances do not roll over to the next billing cycle."
+      ],
+      "bestFor": "Teams migrating from Google CSE who want clean Google/News/Scholar/Shopping structured JSON and predictable monthly tiers."
+    },
+    "scrapingbee": {
+      "id": "scrapingbee",
+      "name": "ScrapingBee Google Search API",
+      "shortName": "ScrapingBee",
+      "category": "Credit-Pool SERP + Scraping",
+      "billingModel": "credit_tiers",
+      "color": "#d97706",
+      "badge": "15 Credits / Google Search",
+      "pricingUrl": "https://www.scrapingbee.com/pricing/",
+      "docsUrl": "https://www.scrapingbee.com/documentation/google/",
+      "supportsGoogleSerp": true,
+      "supportsMarkdownRag": true,
+      "freeMonthlyAllowance": 0,
+      "freeOneTimeCredits": 1000,
+      "creditsPerSearch": 15,
+      "creditsPerRagSearch": 20,
+      "tiers": [
+        { "label": "Hobby (75K credits · 5K searches)", "monthlyPriceUsd": 19.99, "annualMonthlyUsd": 17.99, "includedCredits": 75000 },
+        { "label": "Freelance (250K credits · 16.6K searches)", "monthlyPriceUsd": 49, "annualMonthlyUsd": 44, "includedCredits": 250000 },
+        { "label": "Startup (1M credits · 66.6K searches)", "monthlyPriceUsd": 99, "annualMonthlyUsd": 89, "includedCredits": 1000000 },
+        { "label": "Business (3M credits · 200K searches)", "monthlyPriceUsd": 249, "annualMonthlyUsd": 224, "includedCredits": 3000000 }
+      ],
+      "hiddenTraps": [
+        "Each standard Google Search API request burns 15 API credits (not 1 credit) — 75,000 Hobby credits equal 5,000 actual Google searches (~$4.00/1K).",
+        "Scraping full JS-rendered destination pages on top of search consumes 5+ extra credits per page."
+      ],
+      "bestFor": "Builders who need both Google Search JSON AND headless web scraping under a single credit subscription starting at $19.99/mo."
+    },
+    "firecrawl": {
+      "id": "firecrawl",
+      "name": "Firecrawl Search + Scrape",
+      "shortName": "Firecrawl",
+      "category": "LLM-Ready Search & Markdown",
+      "billingModel": "credit_tiers",
+      "color": "#ea580c",
+      "badge": "Built-In Markdown for RAG",
+      "pricingUrl": "https://www.firecrawl.dev/pricing",
+      "docsUrl": "https://docs.firecrawl.dev/features/search",
+      "supportsGoogleSerp": true,
+      "supportsMarkdownRag": true,
+      "freeMonthlyAllowance": 500,
+      "freeOneTimeCredits": 0,
+      "creditsPerSearch": 2,
+      "creditsPerRagSearch": 7,
+      "tiers": [
+        { "label": "Free (1,000 credits · 500 searches)", "monthlyPriceUsd": 0, "annualMonthlyUsd": 0, "includedCredits": 1000 },
+        { "label": "Hobby (5K credits · 2.5K searches)", "monthlyPriceUsd": 19, "annualMonthlyUsd": 16, "includedCredits": 5000 },
+        { "label": "Standard (100K credits · 50K searches)", "monthlyPriceUsd": 99, "annualMonthlyUsd": 83, "includedCredits": 100000 },
+        { "label": "Growth (500K credits · 250K searches)", "monthlyPriceUsd": 399, "annualMonthlyUsd": 333, "includedCredits": 500000 },
+        { "label": "Scale (1M credits · 500K searches)", "monthlyPriceUsd": 749, "annualMonthlyUsd": 599, "includedCredits": 1000000 }
+      ],
+      "hiddenTraps": [
+        "Search costs 2 credits per 10 results; enabling full-page Markdown scraping on top 5 results adds +5 credits per search (7 credits total).",
+        "Credit rollover is only included on the $749/mo Scale plan; lower tiers reset monthly."
+      ],
+      "bestFor": "AI agents and RAG apps migrating from Google CSE + custom BeautifulSoup/Playwright scrapers into one LLM-ready Markdown call."
+    },
+    "brave-search": {
+      "id": "brave-search",
+      "name": "Brave Search API",
+      "shortName": "Brave Search",
+      "category": "Independent Web Index",
+      "billingModel": "payg_credit",
+      "color": "#7c3aed",
+      "badge": "Independent Index ($5/1K)",
+      "pricingUrl": "https://brave.com/search/api/",
+      "docsUrl": "https://api-dashboard.search.brave.com/app/documentation/web-search/get-started",
+      "supportsGoogleSerp": false,
+      "supportsMarkdownRag": true,
+      "freeMonthlyAllowance": 1000,
+      "freeOneTimeCredits": 0,
+      "paygPer1kUsd": 5.0,
+      "ragMultiplier": 1,
+      "latencyMs": 450,
+      "hiddenTraps": [
+        "Uses Brave's own independent web index — rankings and long-tail local results differ from Google Search.",
+        "At $5.00/1K requests (after $5/mo free credit), unit cost matches old Google CSE rather than cutting spend."
+      ],
+      "bestFor": "Privacy-first apps and low-latency LLM context retrieval that do not strictly require Google's exact SERP ranking order."
+    },
+    "tavily": {
+      "id": "tavily",
+      "name": "Tavily AI Search",
+      "shortName": "Tavily",
+      "category": "AI Agent Grounding API",
+      "billingModel": "credit_tiers_with_payg",
+      "color": "#0891b2",
+      "badge": "AI-Native (1K Free/mo)",
+      "pricingUrl": "https://tavily.com/",
+      "docsUrl": "https://docs.tavily.com/",
+      "supportsGoogleSerp": false,
+      "supportsMarkdownRag": true,
+      "freeMonthlyAllowance": 1000,
+      "freeOneTimeCredits": 0,
+      "creditsPerSearch": 1,
+      "creditsPerRagSearch": 2,
+      "paygPerCreditUsd": 0.008,
+      "tiers": [
+        { "label": "Researcher Free (1,000 credits)", "monthlyPriceUsd": 0, "annualMonthlyUsd": 0, "includedCredits": 1000 },
+        { "label": "Project (4,000 credits)", "monthlyPriceUsd": 30, "annualMonthlyUsd": 30, "includedCredits": 4000 },
+        { "label": "Bootstrap (15,000 credits)", "monthlyPriceUsd": 100, "annualMonthlyUsd": 100, "includedCredits": 15000 },
+        { "label": "Startup (38,000 credits)", "monthlyPriceUsd": 220, "annualMonthlyUsd": 220, "includedCredits": 38000 },
+        { "label": "Growth (100,000 credits)", "monthlyPriceUsd": 500, "annualMonthlyUsd": 500, "includedCredits": 100000 }
+      ],
+      "hiddenTraps": [
+        "Advanced RAG search burns 2 credits per query ($16/1K on PAYG) — 2× more expensive than basic search.",
+        "Optimized for LLM answer grounding rather than raw Google SEO rank tracking or site: operator parity."
+      ],
+      "bestFor": "LangChain / LangGraph / MCP AI agents needing clean, pre-chunked web grounding out of the box."
+    },
+    "serpapi": {
+      "id": "serpapi",
+      "name": "SerpApi",
+      "shortName": "SerpApi",
+      "category": "Enterprise Multi-SERP & Legal Shield",
+      "billingModel": "monthly_tiers",
+      "color": "#475569",
+      "badge": "Legal Shield ($150+ Plans)",
+      "pricingUrl": "https://serpapi.com/pricing",
+      "docsUrl": "https://serpapi.com/search-api",
+      "supportsGoogleSerp": true,
+      "supportsMarkdownRag": false,
+      "freeMonthlyAllowance": 250,
+      "freeOneTimeCredits": 0,
+      "tiers": [
+        { "label": "Free (250/mo)", "monthlyPriceUsd": 0, "annualMonthlyUsd": 0, "includedQueries": 250, "overagePer1kUsd": null },
+        { "label": "Starter (1K/mo)", "monthlyPriceUsd": 25, "annualMonthlyUsd": 25, "includedQueries": 1000, "overagePer1kUsd": null },
+        { "label": "Developer (5K/mo)", "monthlyPriceUsd": 75, "annualMonthlyUsd": 75, "includedQueries": 5000, "overagePer1kUsd": null },
+        { "label": "Production (15K/mo)", "monthlyPriceUsd": 150, "annualMonthlyUsd": 150, "includedQueries": 15000, "overagePer1kUsd": null },
+        { "label": "Big Data (30K/mo)", "monthlyPriceUsd": 275, "annualMonthlyUsd": 275, "includedQueries": 30000, "overagePer1kUsd": null },
+        { "label": "Searcher (100K/mo)", "monthlyPriceUsd": 725, "annualMonthlyUsd": 725, "includedQueries": 100000, "overagePer1kUsd": null },
+        { "label": "Volume (250K/mo)", "monthlyPriceUsd": 1475, "annualMonthlyUsd": 1475, "includedQueries": 250000, "overagePer1kUsd": null }
+      ],
+      "ragMultiplier": 1,
+      "latencyMs": 1500,
+      "hiddenTraps": [
+        "At $10–$25 per 1,000 searches on lower tiers, SerpApi costs 2×–5× more than legacy Google CSE ($5/1K).",
+        "Unused monthly searches do not roll over and hard hourly throughput caps apply per tier."
+      ],
+      "bestFor": "Legal-sensitive US enterprises requiring SerpApi's $2M U.S. Legal Shield and broad vertical SERP parsers."
+    }
+  }
+}

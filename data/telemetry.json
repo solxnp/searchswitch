@@ -1,0 +1,6 @@
+{
+  "schemaVersion": "2026.12.1",
+  "telemetryEndpoint": "",
+  "enabled": false,
+  "notes": "Leave telemetryEndpoint empty to disable all network telemetry (0 requests, 0 errors)."
+}

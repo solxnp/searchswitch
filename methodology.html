@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Methodology &amp; Verified 2027 Sources | SearchSwitch</title>
+  <meta name="description" content="How SearchSwitch calculates monthly and 12-month search API TCO, credit burn multipliers, and legacy Google CSE baseline savings.">
+  <link rel="canonical" href="https://searchcalc.solxkit.com/methodology.html">
+  <meta property="og:title" content="Pricing Methodology &amp; Verified 2027 Sources | SearchSwitch">
+  <meta property="og:description" content="How SearchSwitch calculates monthly and 12-month search API TCO, credit burn multipliers, and legacy Google CSE baseline savings.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://searchcalc.solxkit.com/methodology.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <div class="shutdown-strip">
+    Google Custom Search JSON API (<code>customsearch/v1</code>) officially shuts down on January 1, 2027. Compare replacement costs &amp; generate drop-in adapters below.
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/favicon.svg" alt="SearchSwitch" width="26" height="26">
+        <span>SearchSwitch</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html#calculator">Cost Calculator</a>
+        <a href="./index.html#migrator">Drop-In Code Migrator</a>
+        <a href="./index.html#providers">All 8 Migrations</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./disclosure.html">Affiliate Disclosure</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero">
+        <span class="eyebrow">Transparent Calculations &middot; Verified 2026-12-29</span>
+        <h1>Pricing Methodology &amp; Public Sources</h1>
+        <p class="hero-sub">All provider tiers, credit multipliers, and free allowances reflect publicly published US list pricing verified on 2026-12-29. Legacy Google Custom Search JSON API baseline is modeled at 100 free queries/day (~3,000/mo) and $5.00 per 1,000 paid queries (hard cap 10,000/day = 300,000/mo).</p>
+      </section>
+      <section class="card">
+        <h2>Modeling Rules</h2>
+        <ul class="trap-list">
+          <li><strong>Legacy Google CSE Baseline:</strong> 100 free queries/day (~3,000/month) plus $5.00 per 1,000 paid queries up to the 10,000/day historical ceiling.</li>
+          <li><strong>Credit Burn Multipliers:</strong> ScrapingBee Google Search burns 15 credits/request; Firecrawl burns 2 credits/search (or 7 credits when scraping top 5 pages to Markdown); Tavily burns 1 credit (basic) or 2 credits (advanced RAG).</li>
+          <li><strong>Prepaid Credit Packs (Serper):</strong> Modeled as optimal 6-month pack purchase amortized evenly across 6 months to reflect 6-month credit expiration.</li>
+          <li><strong>No Hidden Bias:</strong> Calculator tables are sorted strictly ascending by calculated monthly USD cost regardless of affiliate relationship.</li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>Official Pricing Sources Checked on 2026-12-29</h2>
+        <ul class="trap-list"><li><strong>Serper.dev</strong> (prepaid_packs) — Verified 2026-12-29: <a href="https://serper.dev/" target="_blank" rel="noopener noreferrer">https://serper.dev/</a></li><li><strong>Bright Data SERP API</strong> (payg_with_scale_tier) — Verified 2026-12-29: <a href="https://brightdata.com/pricing/serp-api" target="_blank" rel="noopener noreferrer">https://brightdata.com/pricing/serp-api</a></li><li><strong>SearchApi</strong> (monthly_tiers) — Verified 2026-12-29: <a href="https://www.searchapi.io/pricing" target="_blank" rel="noopener noreferrer">https://www.searchapi.io/pricing</a></li><li><strong>ScrapingBee Google Search API</strong> (credit_tiers) — Verified 2026-12-29: <a href="https://www.scrapingbee.com/pricing/" target="_blank" rel="noopener noreferrer">https://www.scrapingbee.com/pricing/</a></li><li><strong>Firecrawl Search + Scrape</strong> (credit_tiers) — Verified 2026-12-29: <a href="https://www.firecrawl.dev/pricing" target="_blank" rel="noopener noreferrer">https://www.firecrawl.dev/pricing</a></li><li><strong>Brave Search API</strong> (payg_credit) — Verified 2026-12-29: <a href="https://brave.com/search/api/" target="_blank" rel="noopener noreferrer">https://brave.com/search/api/</a></li><li><strong>Tavily AI Search</strong> (credit_tiers_with_payg) — Verified 2026-12-29: <a href="https://tavily.com/" target="_blank" rel="noopener noreferrer">https://tavily.com/</a></li><li><strong>SerpApi</strong> (monthly_tiers) — Verified 2026-12-29: <a href="https://serpapi.com/pricing" target="_blank" rel="noopener noreferrer">https://serpapi.com/pricing</a></li></ul>
+      </section>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SearchSwitch</strong> by SolxKit &middot; Independent Search API TCO &amp; Migration Hub &middot; Pricing verified 2026-12-29
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Calculator Hub</a>
+        <a href="./methodology.html">Methodology</a>
+        <a href="./disclosure.html">FTC Disclosure</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "2026.12.1",
+  "disclosureText": "Independent search API cost estimator & migration guide. We may earn a commission when you sign up through partner links on this site, at no extra cost to you. Rankings are sorted strictly by calculated monthly TCO.",
+  "instructionsForOwner": "Replace placeholder referral URLs below with approved affiliate links (SearchApi 30%, Bright Data 50%, ScrapingBee 25%, Firecrawl 25%/15%) and run npm run build to refresh all 16 pages.",
+  "links": {
+    "searchapi": {
+      "ctaLabel": "Try SearchApi (100 Free Searches)",
+      "url": "https://www.searchapi.io/pricing?ref=searchswitch",
+      "network": "SearchApi Direct (30% recurring)",
+      "isPlaceholder": true
+    },
+    "bright-data": {
+      "ctaLabel": "Try Bright Data SERP API (5K Free)",
+      "url": "https://brightdata.com/products/serp-api?ref=searchswitch",
+      "network": "Bright Data Partner (50% rev share)",
+      "isPlaceholder": true
+    },
+    "scrapingbee": {
+      "ctaLabel": "Try ScrapingBee Google Search API",
+      "url": "https://www.scrapingbee.com/pricing/?ref=searchswitch",
+      "network": "ScrapingBee Partner (25% lifetime)",
+      "isPlaceholder": true
+    },
+    "firecrawl": {
+      "ctaLabel": "Try Firecrawl (1,000 Free Credits)",
+      "url": "https://www.firecrawl.dev/pricing?ref=searchswitch",
+      "network": "Firecrawl Partner (25% 1st yr / 15% lifetime)",
+      "isPlaceholder": true
+    },
+    "serper": {
+      "ctaLabel": "Explore Serper.dev (2,500 Free)",
+      "url": "https://serper.dev/",
+      "network": "Direct (No Affiliate)",
+      "isPlaceholder": false
+    },
+    "brave-search": {
+      "ctaLabel": "Explore Brave Search API ($5/mo Free)",
+      "url": "https://brave.com/search/api/",
+      "network": "Direct (No Affiliate)",
+      "isPlaceholder": false
+    },
+    "tavily": {
+      "ctaLabel": "Explore Tavily AI Search (1K Free/mo)",
+      "url": "https://tavily.com/",
+      "network": "Direct (No Affiliate)",
+      "isPlaceholder": false
+    },
+    "serpapi": {
+      "ctaLabel": "Explore SerpApi (250 Free/mo)",
+      "url": "https://serpapi.com/pricing",
+      "network": "Direct (No Affiliate)",
+      "isPlaceholder": false
+    }
+  }
+}

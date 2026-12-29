@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SearchApi vs SerpApi (2027): Google CSE Migration TCO &amp; Speed | SearchSwitch</title>
+  <meta name="description" content="Compare SearchApi vs SerpApi for replacing Google Custom Search JSON API in 2027: live monthly TCO calculator, hidden traps, and drop-in code.">
+  <link rel="canonical" href="https://searchcalc.solxkit.com/compare/searchapi-vs-serpapi.html">
+  <meta property="og:title" content="SearchApi vs SerpApi (2027): Google CSE Migration TCO &amp; Speed | SearchSwitch">
+  <meta property="og:description" content="Compare SearchApi vs SerpApi for replacing Google Custom Search JSON API in 2027: live monthly TCO calculator, hidden traps, and drop-in code.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://searchcalc.solxkit.com/compare/searchapi-vs-serpapi.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <div class="shutdown-strip">
+    Google Custom Search JSON API (<code>customsearch/v1</code>) officially shuts down on January 1, 2027. Compare replacement costs &amp; generate drop-in adapters below.
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="SearchSwitch" width="26" height="26">
+        <span>SearchSwitch</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html#calculator">Cost Calculator</a>
+        <a href="../index.html#migrator">Drop-In Code Migrator</a>
+        <a href="../index.html#providers">All 8 Migrations</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../disclosure.html">Affiliate Disclosure</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <section class="hero">
+      <span class="eyebrow">Head-to-Head 2027 Search API Comparison</span>
+      <h1>SearchApi vs SerpApi (2027): Google CSE Migration TCO &amp; Speed</h1>
+      <p class="hero-sub">Compare real monthly costs, credit burn mechanics, and Google CSE drop-in migration effort between SearchApi and SerpApi.</p>
+      <div class="disclosure-bar">Independent search API cost estimator &amp; migration guide. We may earn a commission when you sign up through partner links on this site, at no extra cost to you. Rankings are sorted strictly by calculated monthly TCO.</div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>SearchApi</h2>
+        <p style="color:#475569;font-size:14px;">Teams migrating from Google CSE who want clean Google/News/Scholar/Shopping structured JSON and predictable monthly tiers.</p>
+        <ul class="trap-list"><li>100 free trial searches are one-time only (non-recurring), and paid subscriptions start at $40/mo.</li><li>Unused monthly search allowances do not roll over to the next billing cycle.</li></ul>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-sm" href="https://www.searchapi.io/pricing?ref=searchswitch" target="_blank" rel="noopener noreferrer sponsored">Try SearchApi (100 Free Searches)</a>
+          <a class="btn btn-outline btn-sm" href="../migrate/searchapi.html">Migration Guide</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>SerpApi</h2>
+        <p style="color:#475569;font-size:14px;">Legal-sensitive US enterprises requiring SerpApi&#39;s $2M U.S. Legal Shield and broad vertical SERP parsers.</p>
+        <ul class="trap-list"><li>At $10–$25 per 1,000 searches on lower tiers, SerpApi costs 2×–5× more than legacy Google CSE ($5/1K).</li><li>Unused monthly searches do not roll over and hard hourly throughput caps apply per tier.</li></ul>
+        <div class="btn-row">
+          <a class="btn btn-primary btn-sm" href="https://serpapi.com/pricing" target="_blank" rel="noopener noreferrer sponsored">Explore SerpApi (250 Free/mo)</a>
+          <a class="btn btn-outline btn-sm" href="../migrate/serpapi.html">Migration Guide</a>
+        </div>
+      </div>
+    </section>
+
+    
+  <div id="searchswitch-app" data-base=".." data-provider="searchapi" data-compare="searchapi,serpapi">
+    <section id="calculator" class="card">
+      <h2>1. Live Monthly &amp; 12-Month Search API Cost Calculator</h2>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="monthlyQueriesInput">Monthly Search Queries</label>
+          <input type="number" id="monthlyQueriesInput" min="0" max="2000000" step="1000" value="25000">
+          <input type="range" id="monthlyQueriesRange" min="1000" max="500000" step="1000" value="25000" aria-label="Monthly search queries slider">
+        </div>
+        <div class="field">
+          <label for="workloadSelect">Workload Type</label>
+          <select id="workloadSelect">
+            <option value="serp">Standard SERP / Site Search (JSON Snippets)</option>
+            <option value="rag">AI Agent / RAG (Full Markdown / Advanced Depth)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="billingSelect">Billing Cycle</label>
+          <select id="billingSelect">
+            <option value="monthly">Monthly Billing</option>
+            <option value="annual">Annual Billing (where discounted)</option>
+          </select>
+        </div>
+      </div>
+      <div class="check-row">
+        <label><input type="checkbox" id="googleOnlyCheck"> Only show true Google SERP index providers (exclude independent indices)</label>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi kpi-warn">
+          <div class="kpi-lbl">Legacy Google CSE Baseline</div>
+          <div class="kpi-val" id="kpiLegacyCost">$110.00/mo</div>
+          <div class="kpi-sub">Discontinued Jan 1, 2027 ($5/1K after 3K free)</div>
+        </div>
+        <div class="kpi kpi-good">
+          <div class="kpi-lbl">Lowest Cost Replacement</div>
+          <div class="kpi-val" id="kpiBestProvider">Calculating...</div>
+          <div class="kpi-sub" id="kpiBestSub">Sorted strictly by calculated monthly TCO</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Projected 12-Month Savings</div>
+          <div class="kpi-val" id="kpiMonthlySavings">—</div>
+          <div class="kpi-sub" id="kpiSavingsSub">Compared against discontinued Google CSE</div>
+        </div>
+      </div>
+
+      <div id="tcoChartWrap" aria-live="polite"></div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Provider &amp; Best-Fit Plan</th>
+              <th>Index</th>
+              <th>Monthly / 12-Mo</th>
+              <th>Effective $/1K</th>
+              <th>vs Old Google CSE</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="exportCsvBtn" class="btn btn-outline">Export TCO Table (RFC-4180 CSV)</button>
+        <button type="button" id="copyShareBtn" class="btn btn-outline">Copy Shareable Scenario Link</button>
+      </div>
+    </section>
+
+    <section id="migrator" class="card">
+      <h2>2. Instant Google CSE (<code>customsearch/v1</code>) Drop-In Code Migrator</h2>
+      <p style="margin:0 0 14px;color:#475569;font-size:14.5px;">
+        Generate production code that normalizes your chosen provider back into Google Custom Search JSON API's exact <code>items[].{title, link, snippet, displayLink}</code> schema so your downstream parser keeps working without rewrites.
+      </p>
+      <div class="controls-grid">
+        <div class="field">
+          <label for="migratorProviderSelect">Target Search Provider</label>
+          <select id="migratorProviderSelect"><option value="serper">Serper.dev (Lowest Cost ($0.50–$1.00/1K))</option><option value="bright-data">Bright Data SERP API (True PAYG ($1.50/1K + 5K Free))</option><option value="searchapi" selected>SearchApi (Drop-In CSE Parameters)</option><option value="scrapingbee">ScrapingBee Google Search API (15 Credits / Google Search)</option><option value="firecrawl">Firecrawl Search + Scrape (Built-In Markdown for RAG)</option><option value="brave-search">Brave Search API (Independent Index ($5/1K))</option><option value="tavily">Tavily AI Search (AI-Native (1K Free/mo))</option><option value="serpapi">SerpApi (Legal Shield ($150+ Plans))</option></select>
+        </div>
+        <div class="field">
+          <label for="migratorQueryInput">Sample Query (<code>q</code>)</label>
+          <input type="text" id="migratorQueryInput" value="shopify headless checkout">
+        </div>
+        <div class="field">
+          <label for="migratorSiteInput">Optional Site Filter (<code>siteSearch</code>)</label>
+          <input type="text" id="migratorSiteInput" placeholder="e.g. docs.shopify.dev">
+        </div>
+        <div class="field">
+          <label for="migratorCountryInput">Country (<code>gl</code>) &amp; Count (<code>num</code>)</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input type="text" id="migratorCountryInput" value="us" maxlength="2" aria-label="Country code">
+            <input type="number" id="migratorNumInput" value="10" min="1" max="20" aria-label="Number of results">
+          </div>
+        </div>
+      </div>
+
+      <div class="runtime-tabs" role="tablist" aria-label="Code language">
+        <button type="button" class="tab-btn active" data-runtime="node">Node.js (fetch)</button>
+        <button type="button" class="tab-btn" data-runtime="python">Python (requests)</button>
+        <button type="button" class="tab-btn" data-runtime="worker">Cloudflare Worker Drop-In Proxy</button>
+      </div>
+
+      <pre class="code-box"><code id="migratorCodeOutput"></code></pre>
+      <div class="btn-row">
+        <button type="button" id="copyCodeBtn" class="btn btn-primary">Copy Drop-In Adapter Code</button>
+      </div>
+    </section>
+  </div>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SearchSwitch</strong> by SolxKit &middot; Independent Search API TCO &amp; Migration Hub &middot; Pricing verified 2026-12-29
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Calculator Hub</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../disclosure.html">FTC Disclosure</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="../assets/js/app.js"></script>
+</body>
+</html>
