@@ -1,0 +1,15 @@
+{
+  "name": "searchswitch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SearchSwitch — Google Custom Search JSON API (Jan 1, 2027 Shutdown) TCO Cost Calculator & Drop-In Code Migrator",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "npx --yes serve -l 4174 ."
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
