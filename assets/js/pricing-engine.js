@@ -100,25 +100,55 @@ export function calculateProviderTco(provider, input) {
 
   switch (provider.billingModel) {
     case 'prepaid_packs': {
-      // 6-month expiry credit packs: compute best amortized monthly cost over 6-month demand
+      // 6-month expiry credit packs: find true minimum-cost mixed pack combination via DP
       const sixMonthQueries = q * 6;
       const packs = [...provider.packs].sort((a, b) => a.queries - b.queries);
-      let bestTotal6m = Infinity;
-      let bestPackLabel = '';
+      const unit = Math.max(1, packs[0].queries);
+      const targetUnits = Math.ceil(sixMonthQueries / unit);
+      const maxPackUnits = Math.ceil(packs[packs.length - 1].queries / unit);
+      const limit = targetUnits + maxPackUnits;
 
-      for (const pack of packs) {
-        const packsNeeded = Math.max(1, Math.ceil(sixMonthQueries / pack.queries));
-        const total6m = packsNeeded * pack.priceUsd;
-        if (total6m < bestTotal6m) {
-          bestTotal6m = total6m;
-          bestPackLabel = packsNeeded === 1
-            ? pack.label
-            : `${pack.label} × ${packsNeeded} / 6 mo`;
+      const dpCost = new Float64Array(limit + 1).fill(Infinity);
+      const dpPrev = new Int32Array(limit + 1).fill(-1);
+      const dpPick = new Int32Array(limit + 1).fill(-1);
+      dpCost[0] = 0;
+
+      for (let u = 0; u < targetUnits; u += 1) {
+        if (!Number.isFinite(dpCost[u])) continue;
+        for (let i = 0; i < packs.length; i += 1) {
+          const step = Math.ceil(packs[i].queries / unit);
+          const next = Math.min(limit, u + step);
+          const cand = dpCost[u] + packs[i].priceUsd;
+          if (cand < dpCost[next]) {
+            dpCost[next] = cand;
+            dpPrev[next] = u;
+            dpPick[next] = i;
+          }
         }
       }
-      monthlyUsd = bestTotal6m / 6;
-      planLabel = bestPackLabel;
-      billingNote = 'Amortized monthly over 6-month prepaid credit pack expiry.';
+
+      let bestU = targetUnits;
+      for (let u = targetUnits; u <= limit; u += 1) {
+        if (dpCost[u] < dpCost[bestU]) bestU = u;
+      }
+
+      const counts = new Array(packs.length).fill(0);
+      let cur = bestU;
+      while (cur > 0 && dpPick[cur] >= 0) {
+        counts[dpPick[cur]] += 1;
+        cur = dpPrev[cur];
+      }
+      const parts = [];
+      for (let i = packs.length - 1; i >= 0; i -= 1) {
+        if (counts[i] > 0) {
+          const shortLbl = packs[i].label.replace(/\s*\/\s*6 mo\)/, ')');
+          parts.push(counts[i] === 1 ? shortLbl : `${counts[i]}× ${shortLbl}`);
+        }
+      }
+
+      monthlyUsd = dpCost[bestU] / 6;
+      planLabel = `${parts.join(' + ')} / 6 mo`;
+      billingNote = 'Optimal mixed-pack 6-month purchase amortized monthly.';
       break;
     }
 

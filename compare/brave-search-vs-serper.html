@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Brave Search API vs Serper.dev (2027): Independent Index vs Google SERP | SearchSwitch</title>
   <meta name="description" content="Compare Brave Search API vs Serper.dev for replacing Google Custom Search JSON API in 2027: live monthly TCO calculator, hidden traps, and drop-in code.">
   <link rel="canonical" href="https://searchcalc.solxkit.com/compare/brave-search-vs-serper.html">
@@ -44,7 +46,7 @@
     <section class="grid-2">
       <div class="card">
         <h2>Brave Search API</h2>
-        <p style="color:#475569;font-size:14px;">Privacy-first apps and low-latency LLM context retrieval that do not strictly require Google&#39;s exact SERP ranking order.</p>
+        <p class="compare-desc">Privacy-first apps and low-latency LLM context retrieval that do not strictly require Google&#39;s exact SERP ranking order.</p>
         <ul class="trap-list"><li>Uses Brave&#39;s own independent web index — rankings and long-tail local results differ from Google Search.</li><li>At $5.00/1K requests (after $5/mo free credit), unit cost matches old Google CSE rather than cutting spend.</li></ul>
         <div class="btn-row">
           <a class="btn btn-primary btn-sm" href="https://brave.com/search/api/" target="_blank" rel="noopener noreferrer sponsored">Explore Brave Search API ($5/mo Free)</a>
@@ -53,7 +55,7 @@
       </div>
       <div class="card">
         <h2>Serper.dev</h2>
-        <p style="color:#475569;font-size:14px;">High-volume Google SERP scrapers and budget-sensitive developers replacing CSE on a tight cost per 1,000 queries.</p>
+        <p class="compare-desc">High-volume Google SERP scrapers and budget-sensitive developers replacing CSE on a tight cost per 1,000 queries.</p>
         <ul class="trap-list"><li>Prepaid credit packs expire after 6 months — low-volume teams buying the $50 Starter Pack (50K queries) still spend $50 upfront even if they only run 2K queries/month.</li><li>Returns Google SERP JSON snippets only; does not extract full clean page Markdown for RAG pipelines.</li></ul>
         <div class="btn-row">
           <a class="btn btn-primary btn-sm" href="https://serper.dev/" target="_blank" rel="noopener noreferrer sponsored">Explore Serper.dev (2,500 Free)</a>
@@ -135,7 +137,7 @@
 
     <section id="migrator" class="card">
       <h2>2. Instant Google CSE (<code>customsearch/v1</code>) Drop-In Code Migrator</h2>
-      <p style="margin:0 0 14px;color:#475569;font-size:14.5px;">
+      <p class="migrator-lead">
         Generate production code that normalizes your chosen provider back into Google Custom Search JSON API's exact <code>items[].{title, link, snippet, displayLink}</code> schema so your downstream parser keeps working without rewrites.
       </p>
       <div class="controls-grid">
@@ -153,7 +155,7 @@
         </div>
         <div class="field">
           <label for="migratorCountryInput">Country (<code>gl</code>) &amp; Count (<code>num</code>)</label>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="pair-grid">
             <input type="text" id="migratorCountryInput" value="us" maxlength="2" aria-label="Country code">
             <input type="number" id="migratorNumInput" value="10" min="1" max="20" aria-label="Number of results">
           </div>

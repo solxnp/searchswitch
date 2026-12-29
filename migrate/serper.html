@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Migrate Google Custom Search JSON API to Serper.dev (2027 Cost &amp; Code) | SearchSwitch</title>
   <meta name="description" content="Drop-in Node.js, Python, and Cloudflare Worker migration code plus 2027 monthly TCO calculator for replacing Google Custom Search JSON API with Serper.dev.">
   <link rel="canonical" href="https://searchcalc.solxkit.com/migrate/serper.html">
@@ -138,7 +140,7 @@
 
     <section id="migrator" class="card">
       <h2>2. Instant Google CSE (<code>customsearch/v1</code>) Drop-In Code Migrator</h2>
-      <p style="margin:0 0 14px;color:#475569;font-size:14.5px;">
+      <p class="migrator-lead">
         Generate production code that normalizes your chosen provider back into Google Custom Search JSON API's exact <code>items[].{title, link, snippet, displayLink}</code> schema so your downstream parser keeps working without rewrites.
       </p>
       <div class="controls-grid">
@@ -156,7 +158,7 @@
         </div>
         <div class="field">
           <label for="migratorCountryInput">Country (<code>gl</code>) &amp; Count (<code>num</code>)</label>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="pair-grid">
             <input type="text" id="migratorCountryInput" value="us" maxlength="2" aria-label="Country code">
             <input type="number" id="migratorNumInput" value="10" min="1" max="20" aria-label="Number of results">
           </div>

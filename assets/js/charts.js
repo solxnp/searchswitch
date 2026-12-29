@@ -46,7 +46,7 @@ export function renderCostBarChartSvg(comparison) {
     <text x="${Math.min(width - 12, Math.max(leftLabelW + 60, legacyX)).toFixed(1)}" y="14" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">Old Google CSE: $${escapeXml(legacyUsd.toFixed(2))}/mo</text>
   ` : '';
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Monthly Search API Cost Comparison Chart" style="width:100%;height:auto;display:block;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" class="tco-svg" role="img" aria-label="Monthly Search API Cost Comparison Chart">
     ${barsSvg}
     ${legacyLine}
   </svg>`;

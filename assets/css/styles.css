@@ -276,6 +276,13 @@ table.compare-table tr.row-highlight { background: #ecfdf5; }
 .trap-list { margin: 8px 0 0; padding-left: 18px; color: #334155; font-size: 14px; }
 .trap-list li { margin-bottom: 6px; }
 
+.tco-svg { width: 100%; height: auto; display: block; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.sub-meta { font-size: 12px; color: #64748b; }
+.sub-meta-sm { font-size: 11.5px; color: #64748b; }
+.migrator-lead { margin: 0 0 14px; color: #475569; font-size: 14.5px; }
+.pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.compare-desc { color: #475569; font-size: 14px; }
+
 /* Footer */
 .site-footer {
   margin-top: 48px;

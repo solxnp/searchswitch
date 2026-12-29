@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Firecrawl vs Tavily (2027): AI Agent &amp; RAG Search Cost Calculator | SearchSwitch</title>
   <meta name="description" content="Compare Firecrawl Search + Scrape vs Tavily AI Search for replacing Google Custom Search JSON API in 2027: live monthly TCO calculator, hidden traps, and drop-in code.">
   <link rel="canonical" href="https://searchcalc.solxkit.com/compare/firecrawl-vs-tavily.html">
@@ -44,7 +46,7 @@
     <section class="grid-2">
       <div class="card">
         <h2>Firecrawl Search + Scrape</h2>
-        <p style="color:#475569;font-size:14px;">AI agents and RAG apps migrating from Google CSE + custom BeautifulSoup/Playwright scrapers into one LLM-ready Markdown call.</p>
+        <p class="compare-desc">AI agents and RAG apps migrating from Google CSE + custom BeautifulSoup/Playwright scrapers into one LLM-ready Markdown call.</p>
         <ul class="trap-list"><li>Search costs 2 credits per 10 results; enabling full-page Markdown scraping on top 5 results adds +5 credits per search (7 credits total).</li><li>Credit rollover is only included on the $749/mo Scale plan; lower tiers reset monthly.</li></ul>
         <div class="btn-row">
           <a class="btn btn-primary btn-sm" href="https://www.firecrawl.dev/pricing?ref=searchswitch" target="_blank" rel="noopener noreferrer sponsored">Try Firecrawl (1,000 Free Credits)</a>
@@ -53,7 +55,7 @@
       </div>
       <div class="card">
         <h2>Tavily AI Search</h2>
-        <p style="color:#475569;font-size:14px;">LangChain / LangGraph / MCP AI agents needing clean, pre-chunked web grounding out of the box.</p>
+        <p class="compare-desc">LangChain / LangGraph / MCP AI agents needing clean, pre-chunked web grounding out of the box.</p>
         <ul class="trap-list"><li>Advanced RAG search burns 2 credits per query ($16/1K on PAYG) — 2× more expensive than basic search.</li><li>Optimized for LLM answer grounding rather than raw Google SEO rank tracking or site: operator parity.</li></ul>
         <div class="btn-row">
           <a class="btn btn-primary btn-sm" href="https://tavily.com/" target="_blank" rel="noopener noreferrer sponsored">Explore Tavily AI Search (1K Free/mo)</a>
@@ -135,7 +137,7 @@
 
     <section id="migrator" class="card">
       <h2>2. Instant Google CSE (<code>customsearch/v1</code>) Drop-In Code Migrator</h2>
-      <p style="margin:0 0 14px;color:#475569;font-size:14.5px;">
+      <p class="migrator-lead">
         Generate production code that normalizes your chosen provider back into Google Custom Search JSON API's exact <code>items[].{title, link, snippet, displayLink}</code> schema so your downstream parser keeps working without rewrites.
       </p>
       <div class="controls-grid">
@@ -153,7 +155,7 @@
         </div>
         <div class="field">
           <label for="migratorCountryInput">Country (<code>gl</code>) &amp; Count (<code>num</code>)</label>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="pair-grid">
             <input type="text" id="migratorCountryInput" value="us" maxlength="2" aria-label="Country code">
             <input type="number" id="migratorNumInput" value="10" min="1" max="20" aria-label="Number of results">
           </div>

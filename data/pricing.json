@@ -48,7 +48,7 @@
       "billingModel": "payg_with_scale_tier",
       "color": "#2563eb",
       "badge": "True PAYG ($1.50/1K + 5K Free)",
-      "pricingUrl": "https://brightdata.com/pricing/serp-api",
+      "pricingUrl": "https://brightdata.com/pricing",
       "docsUrl": "https://docs.brightdata.com/scraping-automation/serp-api/introduction",
       "supportsGoogleSerp": true,
       "supportsMarkdownRag": true,
@@ -119,6 +119,7 @@
         { "label": "Startup (1M credits · 66.6K searches)", "monthlyPriceUsd": 99, "annualMonthlyUsd": 89, "includedCredits": 1000000 },
         { "label": "Business (3M credits · 200K searches)", "monthlyPriceUsd": 249, "annualMonthlyUsd": 224, "includedCredits": 3000000 }
       ],
+      "latencyMs": 2400,
       "hiddenTraps": [
         "Each standard Google Search API request burns 15 API credits (not 1 credit) — 75,000 Hobby credits equal 5,000 actual Google searches (~$4.00/1K).",
         "Scraping full JS-rendered destination pages on top of search consumes 5+ extra credits per page."
@@ -148,6 +149,7 @@
         { "label": "Growth (500K credits · 250K searches)", "monthlyPriceUsd": 399, "annualMonthlyUsd": 333, "includedCredits": 500000 },
         { "label": "Scale (1M credits · 500K searches)", "monthlyPriceUsd": 749, "annualMonthlyUsd": 599, "includedCredits": 1000000 }
       ],
+      "latencyMs": 2600,
       "hiddenTraps": [
         "Search costs 2 credits per 10 results; enabling full-page Markdown scraping on top 5 results adds +5 credits per search (7 credits total).",
         "Credit rollover is only included on the $749/mo Scale plan; lower tiers reset monthly."
@@ -201,6 +203,7 @@
         { "label": "Startup (38,000 credits)", "monthlyPriceUsd": 220, "annualMonthlyUsd": 220, "includedCredits": 38000 },
         { "label": "Growth (100,000 credits)", "monthlyPriceUsd": 500, "annualMonthlyUsd": 500, "includedCredits": 100000 }
       ],
+      "latencyMs": 950,
       "hiddenTraps": [
         "Advanced RAG search burns 2 credits per query ($16/1K on PAYG) — 2× more expensive than basic search.",
         "Optimized for LLM answer grounding rather than raw Google SEO rank tracking or site: operator parity."

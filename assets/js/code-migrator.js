@@ -360,7 +360,8 @@ export default {
     const q = url.searchParams.get('q') || '';
     const siteSearch = url.searchParams.get('siteSearch')${siteDefaultExpr} || '';
     const query = siteSearch ? \`site:\${siteSearch} \${q}\`.trim() : q;
-    const num = Math.min(20, Math.max(1, Number(url.searchParams.get('num') || ${count})));
+    const rawNum = Number(url.searchParams.get('num'));
+    const num = Number.isFinite(rawNum) && rawNum > 0 ? Math.min(20, Math.max(1, Math.round(rawNum))) : ${count};
     if (!query) {
       return Response.json({ error: { code: 400, message: 'Missing query parameter q' } }, { status: 400 });
     }

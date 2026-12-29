@@ -33,7 +33,7 @@ async function init() {
 
   const urlState = parseQueryParams(window.location.search);
   const state = {
-    monthlyQueries: clampNumber(urlState.monthlyQueries, 1000, 1000000, 25000),
+    monthlyQueries: clampNumber(urlState.monthlyQueries, 0, 2000000, 25000),
     workload: urlState.workload || 'serp',
     billingCycle: urlState.billingCycle || 'monthly',
     googleOnly: Boolean(urlState.googleOnly),
@@ -140,10 +140,10 @@ async function init() {
         return `<tr class="${idx === 0 ? 'row-highlight' : ''}">
           <td>
             <strong><a href="${escapeHtml(dataBase)}/migrate/${escapeHtml(row.providerId)}.html">${escapeHtml(row.name)}</a></strong><br/>
-            <span style="font-size:12px;color:#64748b;">${escapeHtml(row.planLabel)}</span>
+            <span class="sub-meta">${escapeHtml(row.planLabel)}</span>
           </td>
           <td>${indexPill}</td>
-          <td><strong>${fmtUsd(row.monthlyUsd)}</strong><br/><span style="font-size:11.5px;color:#64748b;">${fmtUsd(row.annualUsd)}/yr</span></td>
+          <td><strong>${fmtUsd(row.monthlyUsd)}</strong><br/><span class="sub-meta-sm">${fmtUsd(row.annualUsd)}/yr</span></td>
           <td>${fmtUsd(row.effectivePer1kUsd)}</td>
           <td>${savePill}</td>
           <td>
