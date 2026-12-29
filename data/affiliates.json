@@ -5,9 +5,9 @@
   "links": {
     "searchapi": {
       "ctaLabel": "Try SearchApi (100 Free Searches)",
-      "url": "https://www.searchapi.io/pricing?ref=searchswitch",
-      "network": "SearchApi Direct (30% recurring)",
-      "isPlaceholder": true
+      "url": "https://www.searchapi.io/?via=jun",
+      "network": "SearchApi Rewardful (30% recurring 12m -> Wise)",
+      "isPlaceholder": false
     },
     "bright-data": {
       "ctaLabel": "Try Bright Data SERP API (5K Free)",
